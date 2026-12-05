@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS campus_events CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE campus_events;
+CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(190) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL, role ENUM('student','admin') NOT NULL DEFAULT 'student');
+CREATE TABLE IF NOT EXISTS events (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(150) NOT NULL, category VARCHAR(60) NOT NULL, description TEXT NOT NULL, venue VARCHAR(150) NOT NULL, starts_at DATETIME NOT NULL);
+CREATE TABLE IF NOT EXISTS registrations (user_id INT NOT NULL, event_id INT NOT NULL, registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id,event_id), FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE, FOREIGN KEY(event_id) REFERENCES events(id) ON DELETE CASCADE);
+INSERT INTO events(title,category,description,venue,starts_at) SELECT 'Web Development Workshop','Workshop','Learn practical web development with fellow students.','Computer Lab',DATE_ADD(NOW(), INTERVAL 7 DAY) WHERE NOT EXISTS (SELECT 1 FROM events);
+INSERT INTO events(title,category,description,venue,starts_at) SELECT 'Campus Cultural Evening','Culture','Enjoy student performances and creative activities.','Auditorium',DATE_ADD(NOW(), INTERVAL 14 DAY) WHERE NOT EXISTS (SELECT 1 FROM events WHERE title='Campus Cultural Evening');
+INSERT INTO events(title,category,description,venue,starts_at) SELECT 'Career Preparation Seminar','Seminar','Explore career planning and interview preparation.','Seminar Hall',DATE_ADD(NOW(), INTERVAL 21 DAY) WHERE NOT EXISTS (SELECT 1 FROM events WHERE title='Career Preparation Seminar');
